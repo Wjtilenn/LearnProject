@@ -1,0 +1,49 @@
+
+.utmp/
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+*.log
+
+# 忽略内存转储与崩溃日志
+# Memory dumps and crash reports
+*.spd
+*.clog
+
+ExportedObj/
+.consulo/
+.gradle/
+.vs/
+.idea/
+.vscode/
+
+# 各种自动生成的 C# 工程与解决方案文件
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# 忽略 Unity 包管理器的本地缓存
+# Unity Package Manager cache
+**/[Pp]ackages/manifest-user.json
+**/[Pp]ackages/packages-lock.json
+
+# 忽略操作系统临时文件
+# OS generated files
+.DS_Store
+Thumbs.db
