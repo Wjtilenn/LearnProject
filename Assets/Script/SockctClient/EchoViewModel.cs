@@ -1,7 +1,8 @@
+using CommunityToolkit.Mvvm.ComponentModel;
 
-
-using Loxodon.Framework.Observables;
-
-public class EchoViewModel : ObservableObject {
+public partial class EchoViewModel : ObservableObject {
     
+    [ObservableProperty]
+    private string aaa;
+
 }
