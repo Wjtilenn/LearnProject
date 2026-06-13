@@ -1,4 +1,4 @@
-﻿/*
+/*
  * MIT License
  *
  * Copyright (c) 2018 Clark Yang
@@ -124,10 +124,13 @@ namespace Loxodon.Framework.Configurations
 
         public virtual IEnumerator<string> GetKeys(string prefix)
         {
-            return new FilterEnumerator<string>(GetKeys(), (it) =>
+            var keys = GetKeys();
+            var parentKeyPrefix = prefix + KEY_DELIMITER;
+            while (keys.MoveNext())
             {
-                return it.StartsWith(prefix + KEY_DELIMITER);
-            });
+                if (keys.Current.StartsWith(parentKeyPrefix))
+                    yield return keys.Current;
+            }
         }
 
         public bool GetBoolean(string key)

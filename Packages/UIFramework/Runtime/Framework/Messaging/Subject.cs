@@ -105,15 +105,18 @@ namespace Loxodon.Framework.Messaging
                     else
                         action?.Invoke(message);
                 }
+#if DEBUG
+                catch (Exception)
+                {
+                    throw;
+                }
+#else
                 catch (Exception e)
                 {
-#if DEBUG
-                    throw;
-#else
                     if (log.IsWarnEnabled)
                         log.Warn(e);
-#endif
                 }
+#endif
             }
 
             public ISubscription<T> ObserveOn(SynchronizationContext context)

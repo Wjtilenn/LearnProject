@@ -36,6 +36,17 @@ namespace Loxodon.Framework.Net.Http
     {
         private static readonly ILog log = LogManager.GetLogger(typeof(UnityWebRequestFileDownloader));
 
+        private static bool IsConnectionError(UnityWebRequest request)
+        {
+#if UNITY_2020_1_OR_NEWER
+            return request.result == UnityWebRequest.Result.ConnectionError;
+#elif UNITY_2018_1_OR_NEWER
+            return request.isNetworkError;
+#else
+            return request.isError;
+#endif
+        }
+
         public UnityWebRequestFileDownloader() : base()
         {
         }
@@ -77,11 +88,7 @@ namespace Loxodon.Framework.Net.Http
                     yield return null;
                 }
 
-#if UNITY_2018_1_OR_NEWER
-                if (www.isNetworkError)
-#else
-                if (www.isError)
-#endif
+                if (IsConnectionError(www))
                 {
                     promise.SetException(www.error);
                     yield break;
@@ -183,11 +190,7 @@ namespace Loxodon.Framework.Net.Http
                         progressInfo.CompletedCount += 1;
                         tasks.RemoveAt(j);
                         downloadedSize += _info.FileSize;
-#if UNITY_2018_1_OR_NEWER
-                        if (_www.isNetworkError)
-#else
-                        if (_www.isError)
-#endif
+                        if (IsConnectionError(_www))
                         {
                             promise.SetException(new Exception(_www.error));
                             if (log.IsErrorEnabled)

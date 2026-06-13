@@ -2,52 +2,38 @@ using System;
 using System.Collections;
 using System.Net.Sockets;
 using System.Text;
+using Loxodon.Framework.Binding;
+using UI;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class EchoView : MonoBehaviour {
+public class EchoView : BaseView {
     [Header("连接")]
-    [SerializeField] string IP;
-    [SerializeField] int Host;
     [SerializeField] Button btn_connet;
     [Header("消息")]
     [SerializeField] InputField input_message;
     [SerializeField] Text txt_receive;
     [SerializeField] Button btn_send;
     [SerializeField] Text txt_sendState;
-    
-    private Socket socket;
 
-
-    void Start() {
-        btn_connet.onClick.AddListener(Connection);
-        btn_send.onClick.AddListener(Send);    
+    protected override BaseViewState OnCreateViewModel() {
+        return new EchoViewModel();
     }
 
-    void OnDestroy() {
-        btn_connet.onClick.RemoveAllListeners();
-        btn_send.onClick.RemoveAllListeners();
+    public override void OnViewAwake() {
+        BindingSet();
     }
 
-    void Connection() {
-        socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
-        socket.Connect(IP, Host);
-        txt_sendState.text = "已连接";
+    void BindingSet() {
+        var vm = State as EchoViewModel;
+        var bindingSet = this.CreateBindingSet<EchoView, EchoViewModel>(vm);
+        bindingSet.Bind(btn_connet).For(v => v.onClick).To(vm => vm.Connet);
+
+        bindingSet.Bind(input_message).For(v => v.text, v => v.onValueChanged).To(vm => vm.Message);
+        bindingSet.Bind(txt_receive).For(v => v.text).To(vm => vm.ReceiveText);
+        bindingSet.Bind(btn_send).For(v => v.onClick).To(vm => vm.Send);
+
+        bindingSet.Build();
     }
-
-    void Send() {
-        string sendStr = input_message.text;
-        byte[] sendBytes = Encoding.Default.GetBytes(sendStr);
-        socket.Send(sendBytes);
-
-        byte[] readBuff = new byte[1024];
-        int count = socket.Receive(readBuff);
-        string recvStr = Encoding.Default.GetString(readBuff, 0, count);
-        txt_receive.text = recvStr;
-
-        socket.Close();
-        txt_sendState.text = "断开连接";
-    }
-
 
 }
