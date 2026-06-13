@@ -22,7 +22,6 @@
  * SOFTWARE.
  */
 
-using Loxodon.Framework.Utilities;
 using System;
 using System.Collections.Generic;
 
@@ -66,7 +65,9 @@ namespace Loxodon.Framework.Configurations
 
         public override IEnumerator<string> GetKeys()
         {
-            return new TransformEnumerator<string, string>(parent.GetKeys(prefix), (key) => GetChildKey(key));
+            var keys = parent.GetKeys(prefix);
+            while (keys.MoveNext())
+                yield return GetChildKey(keys.Current);
         }
 
         public override object GetProperty(string key)
@@ -99,3 +100,4 @@ namespace Loxodon.Framework.Configurations
         }
     }
 }
+

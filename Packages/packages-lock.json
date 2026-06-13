@@ -191,7 +191,7 @@
       },
       "url": "https://packages.unity.com"
     },
-    "com.vovgou.loxodon-framework": {
+    "com.local.uiframework": {
       "version": "file:UIFramework",
       "depth": 0,
       "source": "embedded",

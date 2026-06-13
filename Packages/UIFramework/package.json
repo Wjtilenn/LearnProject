@@ -1,9 +1,9 @@
 {
-  "name": "com.vovgou.loxodon-framework",
+  "name": "com.local.uiframework",
   "displayName": "UIFramework",
   "version": "2.6.7",
   "unity": "2018.4",
-  "description": "LoxodonFramework is a lightweight MVVM(Model-View-ViewModel) framework built specifically to target Unity3D. Databinding and localization are supported.It has a very flexible extensibility.It makes your game development faster and easier.\n\nFor tutorials,examples and support,please see the project.You can also discuss the project in the Unity Forums.\n\nThe plugin is compatible with MacOSX,Windows,Linux,UWP,IOS and Android,and provides all the source code of the project.",
+  "description": "A project UI framework package based on a customized Loxodon Framework.",
   "license": "MIT",
   "keywords": [
     "Loxodon",
