@@ -1,7 +1,3 @@
-using System;
-using System.Collections;
-using System.Net.Sockets;
-using System.Text;
 using Loxodon.Framework.Binding;
 using UI;
 using UnityEngine;
@@ -27,7 +23,7 @@ public class EchoView : BaseView {
     void BindingSet() {
         var vm = State as EchoViewModel;
         var bindingSet = this.CreateBindingSet<EchoView, EchoViewModel>(vm);
-        bindingSet.Bind(btn_connet).For(v => v.onClick).To(vm => vm.Connet);
+        bindingSet.Bind(btn_connet).For(v => v.onClick).To(vm => vm.Connect);
 
         bindingSet.Bind(input_message).For(v => v.text, v => v.onValueChanged).To(vm => vm.Message);
         bindingSet.Bind(txt_receive).For(v => v.text).To(vm => vm.ReceiveText);
