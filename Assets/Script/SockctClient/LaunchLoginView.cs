@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class LaunchLoginView : BaseView {
+public class LaunchLoginView : MonoBehaviour {
     [Header("连接")]
     [SerializeField] private Button btn_connect;
     [SerializeField] private string host = "127.0.0.1";
@@ -13,12 +13,12 @@ public class LaunchLoginView : BaseView {
 
     private Socket socket;
 
-    public override void OnViewAwake() {
-        btn_connect?.onClick.AddListener(Connect);
+    public virtual void Awake() {
+        btn_connect.onClick.AddListener(Connect);
     }
 
-    public override void OnViewDestroy() {
-        btn_connect?.onClick.RemoveListener(Connect);
+    public virtual void OnDestroy() {
+        btn_connect.onClick.RemoveListener(Connect);
         CloseSocket();
     }
 
