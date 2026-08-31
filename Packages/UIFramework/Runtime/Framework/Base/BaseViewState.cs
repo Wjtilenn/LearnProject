@@ -1,9 +1,13 @@
 
 using CommunityToolkit.Mvvm.ComponentModel;
 
-public class BaseViewState : ObservableObject {
+namespace UI {
     
-    public BaseViewState() {
-        
+    public class BaseViewState : ObservableObject {
+
+        public BaseViewState() {
+
+        }
     }
-} 
+
+}
