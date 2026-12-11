@@ -107,7 +107,7 @@ namespace Loxodon.Framework.Binding.Paths
             if (assemblies.Count > 0)
                 return assemblies;
 
-            Assembly[] listAssembly = AppDomain.CurrentDomain.GetAssemblies();
+            IReadOnlyList<Assembly> listAssembly = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies();
             foreach (Assembly assembly in listAssembly)
             {
                 var name = assembly.FullName;

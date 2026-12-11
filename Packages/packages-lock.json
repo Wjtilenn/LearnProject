@@ -1,7 +1,7 @@
 {
   "dependencies": {
-    "com.local.uiframework": {
-      "version": "file:UIFramework",
+    "com.local.loxodon.framework": {
+      "version": "file:Loxodon.Framework",
       "depth": 0,
       "source": "embedded",
       "dependencies": {}

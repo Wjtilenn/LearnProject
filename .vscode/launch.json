@@ -5,6 +5,17 @@
             "name": "Attach to Unity",
             "type": "vstuc",
             "request": "attach"
+        },
+        {
+            "name": "Launch Network",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build Network",
+            "program": "${workspaceFolder}/Core/src/Network/bin/Debug/net10.0/Network.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/Core/src/Network",
+            "console": "externalTerminal",
+            "stopAtEntry": false
         }
-     ]
+    ]
 }

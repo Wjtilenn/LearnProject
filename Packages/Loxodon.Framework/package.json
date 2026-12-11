@@ -1,9 +1,9 @@
 {
-  "name": "com.local.uiframework",
-  "displayName": "UIFramework",
+  "name": "com.local.loxodon.framework",
+  "displayName": "Loxodon Framework",
   "version": "2.6.7",
   "unity": "2018.4",
-  "description": "A project UI framework package based on a customized Loxodon Framework.",
+  "description": "A customized Loxodon Framework. MVVM databinding for Unity.",
   "license": "MIT",
   "keywords": [
     "Loxodon",
