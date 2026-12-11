@@ -16,7 +16,8 @@ public partial class TestItemViewModel : ObservableObject {
 public class TestItemView : MonoBehaviour {
 
     void Awake() {
-        BindingSet();
+        Debug.Log("TestItemView Awake");
+        // BindingSet();
     }
 
     void BindingSet() {

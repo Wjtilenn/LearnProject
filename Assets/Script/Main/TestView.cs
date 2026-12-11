@@ -8,7 +8,9 @@ public class TestView : MonoBehaviour {
 
 
     void Awake() {
-        btn_send?.onClick.AddListener(SendMessage);
+        Debug.Log("TestView Begin Awake");
+        gameObject.AddComponent<TestItemView>();
+        Debug.Log("TestView Begin Awake");
     }
 
     void SendMessage() {
