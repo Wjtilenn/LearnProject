@@ -1,7 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Loxodon.Framework.Binding;
 using UnityEngine;
-using UnityEngine.UI;
 
 public partial class TestItemViewModel : ObservableObject {
     [ObservableProperty]
