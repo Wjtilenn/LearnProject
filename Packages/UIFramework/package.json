@@ -1,0 +1,21 @@
+{
+  "name": "com.local.uiframework",
+  "displayName": "UIFramework",
+  "version": "0.1.0",
+  "unity": "6000.0",
+  "description": "Project UI framework built on Loxodon.Framework MVVM databinding: window stack, view lifecycle and UI layers.",
+  "license": "MIT",
+  "keywords": [
+    "UI",
+    "UGUI",
+    "MVVM",
+    "Window",
+    "View",
+    "Loxodon"
+  ],
+  "author": {
+    "name": "tilenn",
+    "email": "1529792401@qq.com"
+  },
+  "category": "GUI"
+}
